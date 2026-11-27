@@ -12,9 +12,7 @@ Currency: **USD**.
 
 > This tool does not say "you should invest". It asks: **"Under which assumptions does the investment make sense?"**
 
-<!-- Once deployed, replace the link below with your app URL:
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP.streamlit.app)
--->
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://vortexvalue.streamlit.app)
 
 ## Quick start
 
