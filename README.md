@@ -1,7 +1,7 @@
 # 🌀 VortexValue
 **From Experimental Evidence to Investment Decisions**
 
-[![Tests](https://github.com/YOUR-USERNAME/VortexValue/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR-USERNAME/VortexValue/actions/workflows/tests.yml)
+[![Tests](https://github.com/htugratokyay/VortexValue/actions/workflows/tests.yml/badge.svg)](https://github.com/htugratokyay/VortexValue/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-FF4B4B)
 
@@ -20,7 +20,7 @@ Currency: **USD**.
 
 ```bash
 # 1) Clone
-git clone https://github.com/YOUR-USERNAME/VortexValue.git
+git clone https://github.com/htugratokyay/VortexValue.git
 cd VortexValue
 
 # 2) (Recommended) Create a virtual environment
