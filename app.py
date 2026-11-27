@@ -115,7 +115,7 @@ with tab1:
     data1 = EXPERIMENTS if show_fixed else EXPERIMENTS[EXPERIMENTS["Main_set"]]
 
     fig1 = px.bar(data1, x="Design", y="mV", text="mV", color="mV",
-                  color_continuous_scale="Blues", template="plotly_white",
+                  color_continuous_scale="Blues", range_color=[0, 250], template="plotly_white",
                   title="Multimeter reading by blade design (open-circuit voltage, mV)")
     fig1.update_traces(textposition="outside")
     fig1.update_layout(coloraxis_showscale=False, yaxis_title="Measured voltage (mV)",
