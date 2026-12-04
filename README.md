@@ -49,15 +49,21 @@ They also run automatically on every push through GitHub Actions.
 1. Push this repository to GitHub.
 2. Go to [share.streamlit.io](https://share.streamlit.io), sign in with GitHub and click **Create app**.
 3. Choose this repository, branch `main`, main file `app.py`, then **Deploy**.
-4. Paste the resulting `*.streamlit.app` URL into the badge at the top of this README.
+4. Live demo of this repository: https://vortexvalue.streamlit.app
 
-## Tabs
+## Layout
+
+All assumptions live in the **sidebar**, so they stay visible and editable from every tab.
+Each input carries a **MEASURED / SOURCED / ASSUMPTION** badge.
 
 | Tab | Contents |
 |---|---|
 | **1 · Technical Due Diligence** | mV chart, open-circuit warning, twin-shaft relative gain (209/137 = 1.5255), vortex input-power check |
-| **2 · Financial Underwriting** | Mode selection, sliders with source/assumption badges, cash flow table and chart |
-| **3 · Investment Decision & Sensitivity** | Payback, NPV/ΔNPV, break-even price, price sweep, sensitivity analysis, executive summary |
+| **2 · Financial Underwriting** | Energy derived from mV, cash-flow chart and table; in diesel mode, a cumulative lifecycle-cost comparison (diesel only vs turbine + backup) |
+| **3 · Sensitivity** | NPV/ΔNPV price sweep with break-even marker, downside scenarios, all designs under the same assumptions |
+| **4 · Investment Brief** | Key decision metrics, executive summary, assumptions register, limitations |
+
+Cash flow, scenarios and the investment brief can each be downloaded as **CSV**.
 
 ## Two valuation modes
 
@@ -94,7 +100,7 @@ All readings were taken at ~8.83 V vortex-motor supply with the blade immersed 1
 
 ```
 VortexValue/
-├── app.py                  # Streamlit user interface (3 tabs)
+├── app.py                  # Streamlit user interface (sidebar + 4 tabs)
 ├── model.py                # Raw data + pure calculation functions (no Streamlit dependency)
 ├── tests/test_model.py     # Unit tests based on the worked examples
 ├── docs/GUIDE.md           # Detailed guide: logic, code walkthrough, finance glossary

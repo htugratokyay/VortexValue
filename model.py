@@ -181,3 +181,19 @@ def diesel_pv_costs(capex, opex, demand, usable, unit_cost, rate, years) -> dict
         "lcoe_diesel": diesel_only / (demand * af),         # lifetime $/kWh
         "lcoe_turbine": turbine_backup / (demand * af),
     }
+
+
+def cumulative_discounted_costs(capex, opex, demand, usable, unit_cost, rate, years) -> pd.DataFrame:
+    """
+    Year-by-year cumulative present cost of the two diesel-mode options (for the comparison chart).
+      Diesel only      : 0 in year 0, then demand x cost per kWh each year
+      Turbine + backup : CAPEX in year 0, then (uncovered kWh x cost per kWh + OPEX) each year
+    The final row equals diesel_pv_costs(): the gap between the lines in the last year is ΔNPV.
+    """
+    year = np.arange(0, years + 1)
+    discount = (1 + rate) ** -year.astype(float)
+    diesel_annual = demand * unit_cost
+    turbine_annual = (demand - usable) * unit_cost + opex
+    diesel = np.cumsum(np.where(year == 0, 0.0, diesel_annual * discount))
+    turbine = capex + np.cumsum(np.where(year == 0, 0.0, turbine_annual * discount))
+    return pd.DataFrame({"Year": year, "Diesel only": diesel, "Turbine + backup": turbine})
